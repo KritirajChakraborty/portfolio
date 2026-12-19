@@ -4,14 +4,14 @@ const Education = () => {
     {
       institution: "Techno India University",
       degree: "Bachelor of Computer Application",
-      duration: "2018 - 2021",
-      location: "Kolkata, India",
+      //duration: "2018 - 2021",
+      location: "Kolkata, West Bengal, India",
     },
     {
       institution: "M.H.C H.S School",
       degree: "High Secondary",
-      duration: "2015 - 2017",
-      location: "Silchar, India",
+      //duration: "2015 - 2017",
+      location: "Silchar, Assam, India",
     },
   ];
 

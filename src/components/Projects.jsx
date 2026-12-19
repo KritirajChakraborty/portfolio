@@ -9,7 +9,7 @@ function Projects() {
   return (
     <section
       id="projects"
-      className="mt-10 flex flex-col items-center justify-between gap-2 border-b-2 border-neutral-900"
+      className="mt-10 flex flex-col items-center gap-4 border-b-2 border-neutral-900 pb-16 px-4"
     >
       <motion.h2
         whileInView={{ y: 0, opacity: 1 }}
@@ -19,11 +19,12 @@ function Projects() {
       >
         Projects
       </motion.h2>
+
       <motion.div
         whileInView={{ x: 0, opacity: 1 }}
         initial={{ x: -100, opacity: 0 }}
         transition={{ duration: 0.5 }}
-        className="flex items-center max-w-4xl w-full h-auto"
+        className="max-w-4xl w-full"
       >
         <Swiper
           slidesPerView={1}
@@ -34,47 +35,61 @@ function Projects() {
         >
           {PROJECTS.map((project) => (
             <SwiperSlide key={project.id}>
-              <div className="group relative rounded-3xl overflow-hidden bottom-2 border-neutral-900/30 p-5">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-auto object-contain rounded-3xl transition-transform duration-500 group-hover:scale-110"
-                />
-                <motion.div
-                  whileHover={{ y: 0, opacity: 1 }}
-                  initial={{ y: 100, opacity: 0 }}
-                  transition={{ duration: 0.5 }}
-                  className="absolute inset-0 flex flex-col gap-1 items-center justify-center text-neutral-300 opacity-0 backdrop-blur-lg transition-opacity duration-500 group-hover:opacity-100"
-                >
-                  <h3 className="text-xl lg:text-2xl text-center font-semibold text-neutral-800">
+              <div className="rounded-3xl overflow-hidden border border-neutral-800 bg-neutral-950/50 p-5 mb-10">
+                {/* Project image */}
+                <div className="overflow-hidden rounded-2xl">
+                  <img
+                    src={project.image}
+                    alt={`${project.title} project screenshot`}
+                    className="w-full h-auto object-contain"
+                  />
+                </div>
+
+                {/* Project details */}
+                <div className="flex flex-col gap-4 mt-6">
+                  <h3 className="text-2xl lg:text-3xl font-semibold text-neutral-200">
                     {project.title}
                   </h3>
-                  <p className="text-sm lg:text-md text-center text-neutral-800 p-10">
+
+                  <p className="text-sm lg:text-base leading-relaxed text-neutral-400">
                     {project.description}
                   </p>
-                  <div className="flex items-center justify-between gap-10">
+
+                  {/* Technologies */}
+                  <div className="flex flex-wrap gap-2">
+                    {project.technologies.map((technology) => (
+                      <span
+                        key={technology}
+                        className="rounded-full border border-neutral-700 bg-neutral-900 px-3 py-1 text-xs text-neutral-300"
+                      >
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Project links */}
+                  <div className="flex flex-wrap items-center gap-4 mt-2">
                     <a
                       href={project.link}
                       target="_blank"
-                      className="rounded-full bg-neutral-900 text-neutral-100 px-4 py-2 hover:bg-neutral-700"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 rounded-full bg-neutral-800 text-neutral-100 px-4 py-2 hover:bg-neutral-700 transition"
                     >
-                      <div className="flex gap-2">
-                        <span>View Project</span>
-                        <MdArrowOutward />
-                      </div>
+                      <span>View Project</span>
+                      <MdArrowOutward />
                     </a>
+
                     <a
                       href={project.github}
                       target="_blank"
-                      className="rounded-full bg-neutral-900 text-neutral-100 px-4 py-2 hover:bg-neutral-700"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 rounded-full bg-neutral-800 text-neutral-100 px-4 py-2 hover:bg-neutral-700 transition"
                     >
-                      <div className="flex gap-2">
-                        <span>See Github</span>
-                        <MdArrowOutward />
-                      </div>
+                      <span>GitHub</span>
+                      <MdArrowOutward />
                     </a>
                   </div>
-                </motion.div>
+                </div>
               </div>
             </SwiperSlide>
           ))}

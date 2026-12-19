@@ -2,9 +2,9 @@ import project1 from "../assets/projects/project1.png";
 import project2 from "../assets/projects/project2.png";
 import project3 from "../assets/projects/project3.png";
 
-export const HERO_CONTENT = `A frontend developer proficient in building dynamic, user-centric web applications using React, with expertise in backend technologies like MongoDB, Express, Node.js, and authentication tools such as JWT and Firebase. Passionate about creating seamless, high-performance interfaces while optimizing backend efficiency, with a strong commitment to clean, maintainable code.`;
+export const HERO_CONTENT = `Backend-focused Full Stack Software Engineer with experience building RESTful APIs and developing scalable applications using Java, Spring Boot, Hibernate, MySQL, and MongoDB. Skilled in React, Angular, and modern JavaScript, with hands-on experience in database optimization, debugging production issues, and building maintainable software. Passionate about solving engineering problems and continuously improving application performance and reliability.`;
 
-export const ABOUT_TEXT = `As a frontend developer, I specialize in creating responsive, interactive user interfaces with React, while also leveraging my full-stack knowledge to develop robust backends with Node.js, Express, and MongoDB. I combine a user-first design philosophy with scalable, secure backend solutions, ensuring high performance and smooth workflows. With expertise in frontend design and backend integration (including Firebase and JWT for authentication), I deliver modern, efficient, and high-performing applications tailored to user needs`;
+export const ABOUT_TEXT = `I am a Full Stack Software Engineer with a strong focus on backend development, specializing in Java, Spring Boot, Hibernate, and database technologies such as MySQL and MongoDB. I have experience developing and maintaining RESTful APIs, optimizing database queries, troubleshooting production issues, and building reliable application features. Alongside backend engineering, I work with React, Angular, JavaScript, HTML, and CSS to build complete web applications. I enjoy understanding problems at a deeper level, writing clean and maintainable code, and continuously strengthening my software engineering skills.`;
 
 export const PROJECTS = [
   {
@@ -12,9 +12,22 @@ export const PROJECTS = [
     title: "RealEstatePRO",
     image: project1,
     description:
-      "RealEstatePRO is a full-stack real estate platform built with the MERN stack for efficient property listing management. It enables users to list, browse, and manage properties seamlessly. The app uses JWT for secure authentication, Redux Toolkit for state management, and Firebase for enhanced login. With REST APIs for user and listing operations, RealEstatePRO offers a comprehensive and scalable solution for property management.",
-    technologies: ["React", "Node.js", "MongoDB", "Express", "TailwindCSS"],
-    link: "https://realestateapp-b8hgceye8-kritirajs-projects.vercel.app/",
+      "RealEstatePRO is a full-stack real estate platform with a React frontend and a Java Spring Boot backend. The backend follows a layered architecture using Spring Boot, Spring Data JPA, Hibernate, and MySQL. It provides RESTful APIs for user authentication, property listings, reviews, and newsletter management. Spring Security, JWT, and BCrypt provide authentication and security, while DTOs, validation, and centralized exception handling help maintain a clean and reliable API architecture.",
+    technologies: [
+      "Java",
+      "Spring Boot",
+      "Spring Security",
+      "Hibernate",
+      "Spring Data JPA",
+      "MySQL",
+      "Redis",
+      "Kafka",
+      "JWT",
+      "React",
+      "Angular",
+      "TailwindCSS",
+    ],
+    link: "https://realestateapp-kritirajs-projects.vercel.app",
     github: "https://github.com/KritirajChakraborty/realestate-client",
   },
   {

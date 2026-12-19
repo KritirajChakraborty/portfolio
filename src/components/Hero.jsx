@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { HERO_CONTENT } from "../constants";
 import dp from "../assets/dp.jpg";
 import { motion } from "framer-motion";
@@ -5,7 +6,7 @@ import { TypeAnimation } from "react-type-animation";
 
 const container = (delay) => ({
   hidden: { x: -100, opacity: 0 },
-  visible: { x: 0, opacity: 1, transition: { duration: 0.5, delay: delay } },
+  visible: { x: 0, opacity: 1, transition: { duration: 0.5, delay } },
 });
 
 function Hero({ mobileMenu }) {
@@ -25,15 +26,16 @@ function Hero({ mobileMenu }) {
               animate="visible"
               className="pb-10 text-4xl text-neutral-300 tracking-tight font-thin lg:mt-16 lg:text-6xl"
             >
-              Kritiraj Chakrborty
+              Kritiraj Chakraborty
             </motion.h1>
+
             <TypeAnimation
               sequence={[
-                "Frontend Developer.",
+                "Software Engineer.",
                 1000,
-                "Fullstack Developer.",
+                "Java Full Stack Developer.",
                 1000,
-                "Tech Enthusiast.",
+                "Backend Engineer.",
                 1000,
               ]}
               speed={20}
@@ -49,6 +51,7 @@ function Hero({ mobileMenu }) {
             >
               {HERO_CONTENT}
             </motion.p>
+
             <motion.div
               variants={container(1.2)}
               initial="hidden"
@@ -65,13 +68,11 @@ function Hero({ mobileMenu }) {
             </motion.div>
           </div>
         </div>
+
         <div className="w-full lg:w-1/2 lg:p-8">
           <div className="flex items-center justify-center">
             <motion.img
-              initial={{
-                x: 100,
-                opacity: 0,
-              }}
+              initial={{ x: 100, opacity: 0 }}
               animate={{
                 x: 0,
                 opacity: 1,
@@ -87,5 +88,9 @@ function Hero({ mobileMenu }) {
     </div>
   );
 }
+
+Hero.propTypes = {
+  mobileMenu: PropTypes.bool.isRequired,
+};
 
 export default Hero;

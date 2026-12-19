@@ -1,20 +1,48 @@
-import { RiReactjsLine, RiTailwindCssLine } from "react-icons/ri";
-import { SiExpress, SiMongodb } from "react-icons/si";
-import { FaNodeJs } from "react-icons/fa6";
 import { motion } from "framer-motion";
+import { FaJava } from "react-icons/fa6";
+import {
+  SiSpringboot,
+  SiHibernate,
+  SiMysql,
+  SiMongodb,
+  SiJavascript,
+  SiReact,
+  SiAngular,
+  SiHtml5,
+  SiCss,
+  SiTailwindcss,
+} from "react-icons/si";
+
+const technologies = [
+  // Backend
+  { name: "Java", icon: FaJava, color: "text-orange-500" },
+  { name: "Spring Boot", icon: SiSpringboot, color: "text-green-500" },
+  { name: "Hibernate", icon: SiHibernate, color: "text-yellow-500" },
+  { name: "MySQL", icon: SiMysql, color: "text-blue-400" },
+  { name: "MongoDB", icon: SiMongodb, color: "text-green-600" },
+
+  // Frontend
+  { name: "React", icon: SiReact, color: "text-blue-400" },
+  { name: "Angular", icon: SiAngular, color: "text-red-500" },
+  { name: "JavaScript", icon: SiJavascript, color: "text-yellow-400" },
+  { name: "HTML5", icon: SiHtml5, color: "text-orange-500" },
+  { name: "CSS3", icon: SiCss, color: "text-blue-500" },
+  { name: "Tailwind CSS", icon: SiTailwindcss, color: "text-cyan-400" },
+];
 
 const iconVariant = (duration) => ({
-  initital: { y: -10 },
+  initial: { y: -10 },
   animate: {
     y: [10, -10],
     transition: {
-      duration: duration,
+      duration,
       ease: "linear",
       repeat: Infinity,
       repeatType: "reverse",
     },
   },
 });
+
 function Technologies() {
   return (
     <div id="techstack" className="border-b border-neutral-800 pb-20">
@@ -26,52 +54,31 @@ function Technologies() {
       >
         TechStack
       </motion.h2>
+
       <motion.div
         whileInView={{ x: 0, opacity: 1 }}
         initial={{ x: -100, opacity: 0 }}
         transition={{ duration: 0.5 }}
-        className="flex flex-wrap items-center justify-center gap-4"
+        className="flex flex-wrap items-center justify-center gap-5 px-4"
       >
-        <motion.div
-          variants={iconVariant(2.5)}
-          initital="initial"
-          animate="animate"
-          className="rounded-2xl border-2 border-neutral-800 p-4"
-        >
-          <RiReactjsLine className="text-4xl text-blue-500" />
-        </motion.div>
-        <motion.div
-          variants={iconVariant(3)}
-          initital="initial"
-          animate="animate"
-          className="rounded-2xl border-2 border-neutral-800 p-4"
-        >
-          <SiMongodb className="text-4xl text-green-600" />
-        </motion.div>
-        <motion.div
-          variants={iconVariant(4)}
-          initital="initial"
-          animate="animate"
-          className="rounded-2xl border-2 border-neutral-800 p-4"
-        >
-          <FaNodeJs className="text-4xl text-green-500" />
-        </motion.div>
-        <motion.div
-          variants={iconVariant(5)}
-          initital="initial"
-          animate="animate"
-          className="rounded-2xl border-2 border-neutral-800 p-4"
-        >
-          <RiTailwindCssLine className="text-4xl text-cyan-400" />
-        </motion.div>
-        <motion.div
-          variants={iconVariant(2)}
-          initital="initial"
-          animate="animate"
-          className="rounded-2xl border-2 border-neutral-800 p-4"
-        >
-          <SiExpress className="text-4xl text-gray-500" />
-        </motion.div>
+        {technologies.map((tech, index) => {
+          const Icon = tech.icon;
+
+          return (
+            <motion.div
+              key={tech.name}
+              variants={iconVariant(2 + (index % 4) * 0.5)}
+              initial="initial"
+              animate="animate"
+              className="flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-neutral-800 p-5 w-28 h-28 hover:border-neutral-500 transition-colors"
+            >
+              <Icon className={`text-4xl ${tech.color}`} />
+              <span className="text-xs text-neutral-300 text-center">
+                {tech.name}
+              </span>
+            </motion.div>
+          );
+        })}
       </motion.div>
     </div>
   );

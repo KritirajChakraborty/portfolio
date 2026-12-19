@@ -5,6 +5,7 @@ function Footer() {
   const handleCallClick = () => {
     window.location.href = "tel:7002142964";
   };
+  const year = new Date().getFullYear();
   return (
     <footer className="mt-20 bg-neutral-900 text-neutral-300 p-4 lg:px-28">
       <div className="container mx-auto flex flex-col sm:flex-row items-center justify-between space-y-4">
@@ -48,9 +49,7 @@ function Footer() {
           </p>
         </div>
 
-        <p className="text-sm mt-4">
-          &copy; 2024 Your Name. All rights reserved.
-        </p>
+        <p className="text-sm mt-4">&copy; {year}. All rights reserved.</p>
       </div>
     </footer>
   );
